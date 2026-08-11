@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+npm-debug.log*
+.env
+.env.local
+.git
+.gitignore
+.vscode
+.idea
+README.md
+*.tsbuildinfo
