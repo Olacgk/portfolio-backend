@@ -18,5 +18,6 @@ import { PrismaSkillRepository } from './infrastructure/persistence/prisma-skill
     ListSkillsUseCase,
     { provide: SKILL_REPOSITORY, useClass: PrismaSkillRepository },
   ],
+  exports: [SKILL_REPOSITORY],
 })
 export class SkillsModule {}

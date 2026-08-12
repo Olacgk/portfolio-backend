@@ -18,5 +18,6 @@ import { PrismaExperienceRepository } from './infrastructure/persistence/prisma-
     ListExperiencesUseCase,
     { provide: EXPERIENCE_REPOSITORY, useClass: PrismaExperienceRepository },
   ],
+  exports: [EXPERIENCE_REPOSITORY],
 })
 export class ExperiencesModule {}

@@ -18,5 +18,6 @@ import { PrismaEducationRepository } from './infrastructure/persistence/prisma-e
     ListEducationUseCase,
     { provide: EDUCATION_REPOSITORY, useClass: PrismaEducationRepository },
   ],
+  exports: [EDUCATION_REPOSITORY],
 })
 export class EducationModule {}

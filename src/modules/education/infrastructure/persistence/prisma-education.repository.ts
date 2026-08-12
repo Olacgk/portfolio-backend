@@ -53,6 +53,11 @@ export class PrismaEducationRepository implements EducationRepository {
     return record ? EducationMapper.toDomain(record) : null;
   }
 
+  async findBySchoolAndDegree(school: string, degree: string): Promise<Education | null> {
+    const record = await this.prisma.education.findFirst({ where: { school, degree } });
+    return record ? EducationMapper.toDomain(record) : null;
+  }
+
   async findAll(params: PaginationParams): Promise<Paginated<Education>> {
     const [records, total] = await this.prisma.$transaction([
       this.prisma.education.findMany({

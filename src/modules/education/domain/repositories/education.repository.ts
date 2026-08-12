@@ -20,5 +20,6 @@ export interface EducationRepository {
   update(id: string, props: UpdateEducationProps): Promise<Education>;
   delete(id: string): Promise<void>;
   findById(id: string): Promise<Education | null>;
+  findBySchoolAndDegree(school: string, degree: string): Promise<Education | null>;
   findAll(params: PaginationParams): Promise<Paginated<Education>>;
 }

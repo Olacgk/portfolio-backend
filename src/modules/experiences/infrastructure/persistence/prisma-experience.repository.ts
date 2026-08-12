@@ -53,6 +53,11 @@ export class PrismaExperienceRepository implements ExperienceRepository {
     return record ? ExperienceMapper.toDomain(record) : null;
   }
 
+  async findByCompanyAndRole(company: string, role: string): Promise<Experience | null> {
+    const record = await this.prisma.experience.findFirst({ where: { company, role } });
+    return record ? ExperienceMapper.toDomain(record) : null;
+  }
+
   async findAll(params: PaginationParams): Promise<Paginated<Experience>> {
     const [records, total] = await this.prisma.$transaction([
       this.prisma.experience.findMany({

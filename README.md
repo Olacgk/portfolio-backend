@@ -43,6 +43,8 @@ Un socle commun (`src/shared/`) fournit les briques transverses : `PrismaService
 | `education` | publique | admin (JWT) |
 | `testimonials` | publique (approuvés uniquement) | admin (JWT) |
 | `contact` | admin (JWT) | publique (soumission du formulaire) |
+| `about` | publique | admin (JWT) |
+| `cv` | publique (CV actif + téléchargement) | admin (JWT) |
 
 ## Démarrage
 
@@ -88,3 +90,26 @@ npm run prisma:studio      # explorer la base via Prisma Studio
 
 1. `POST /api/auth/login` avec `{ "email": "...", "password": "..." }` renvoie un `accessToken` (JWT).
 2. Utiliser ce token en en-tête `Authorization: Bearer <token>` sur les routes d'écriture (POST/PATCH/DELETE) des modules de contenu.
+
+## CV : extraction automatique vers le portfolio
+
+Le module `cv` permet de téléverser un CV (PDF), d'en extraire les informations via une IA compatible API OpenAI, puis d'appliquer le résultat aux sections `about`, `experiences`, `education` et `skills`.
+
+Flux :
+
+1. `POST /api/cv/upload` (admin) — téléverse le PDF et lance automatiquement l'extraction. Le CV devient actif.
+2. `POST /api/cv/:id/extract` (admin) — (re)lance l'extraction IA d'un CV existant.
+3. `POST /api/cv/:id/apply` (admin) — applique l'extraction aux sections du portfolio (sans doublon : dédoublonnage par entreprise/poste, école/diplôme, nom de compétence).
+
+Endpoints publics : `GET /api/cv` (détail du CV actif) et `GET /api/cv/download` (téléchargement du fichier).
+
+Configuration IA (voir `.env.example`) :
+
+| Variable | Description |
+|---|---|
+| `AI_BASE_URL` | URL de l'API compatible OpenAI (OpenAI, OpenRouter, Azure, Ollama, LM Studio…) |
+| `AI_API_KEY` | Clé d'API |
+| `AI_MODEL` | Modèle utilisé (défaut : `gpt-4o-mini`) |
+| `AI_TIMEOUT_MS` | Timeout de l'appel IA (défaut : `60000`) |
+
+Pour tester localement sans clé payante, un mock est fourni : `npx ts-node mock-ai.ts` (serve sur le port 9999) puis configurer `AI_BASE_URL=http://localhost:9999/v1` et `AI_API_KEY=mock-key` dans `.env`.

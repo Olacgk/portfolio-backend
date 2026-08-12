@@ -12,6 +12,8 @@ import { ExperiencesModule } from './modules/experiences/experiences.module';
 import { EducationModule } from './modules/education/education.module';
 import { TestimonialsModule } from './modules/testimonials/testimonials.module';
 import { ContactModule } from './modules/contact/contact.module';
+import { CvModule } from './modules/cv/cv.module';
+import { AboutModule } from './modules/about/about.module';
 
 @Module({
   imports: [
@@ -29,6 +31,8 @@ import { ContactModule } from './modules/contact/contact.module';
     EducationModule,
     TestimonialsModule,
     ContactModule,
+    CvModule,
+    AboutModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

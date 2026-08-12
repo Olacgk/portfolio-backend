@@ -104,3 +104,36 @@ model ContactMessage {
 
   @@map("contact_messages")
 }
+
+model Cv {
+  id               String   @id @default(uuid())
+  fileName         String
+  filePath         String   @unique
+  mimeType         String
+  size             Int
+  isActive         Boolean  @default(false)
+  extractionStatus String   @default("pending")
+  extraction       Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("cvs")
+}
+
+model About {
+  id          String   @id @default(uuid())
+  name        String?
+  title       String?
+  bio         String?
+  email       String?
+  phone       String?
+  location    String?
+  photoUrl    String?
+  githubUrl   String?
+  linkedinUrl String?
+  websiteUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("abouts")
+}

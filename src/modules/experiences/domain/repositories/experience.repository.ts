@@ -20,5 +20,6 @@ export interface ExperienceRepository {
   update(id: string, props: UpdateExperienceProps): Promise<Experience>;
   delete(id: string): Promise<void>;
   findById(id: string): Promise<Experience | null>;
+  findByCompanyAndRole(company: string, role: string): Promise<Experience | null>;
   findAll(params: PaginationParams): Promise<Paginated<Experience>>;
 }

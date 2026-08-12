@@ -6,11 +6,15 @@ import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { DomainExceptionFilter } from './shared/infrastructure/filters/domain-exception.filter';
 import { TransformInterceptor } from './shared/infrastructure/interceptors/transform.interceptor';
+import { RequestLoggerMiddleware } from './shared/infrastructure/middleware/request-logger.middleware';
+import { NextFunction, Request, Response } from 'express';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
 
+  const requestLogger = new RequestLoggerMiddleware();
+  app.use((req: Request, res: Response, next: NextFunction) => requestLogger.use(req, res, next));
   app.use(helmet());
   app.enableCors({ origin: configService.get<string>('corsOrigin') });
 
